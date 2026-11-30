@@ -11,7 +11,8 @@ const TYPE_OPTIONS = [
 ]
 
 function firstCategoryId(categories, type) {
-  return categories.find((category) => category.type === type)?.id || ''
+  // Categories are exposed with a `kind` field ('expense' | 'income'), not `type`.
+  return categories.find((category) => category.kind === type)?.id || ''
 }
 
 function blankForm(accounts, categories) {
