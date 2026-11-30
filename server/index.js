@@ -73,8 +73,10 @@ app.get('/api/health', (req, res) => {
   res.status(health.ok ? 200 : 503).json(health)
 })
 
-app.use('/api/auth', rateLimit({ windowMs: 60000, max: 30, key: 'auth' }), authRoutes)
+// attachUser must run before the auth router: /api/auth/preferences and the
+// other authenticated auth endpoints rely on req.user being populated.
 app.use('/api', attachUser)
+app.use('/api/auth', rateLimit({ windowMs: 60000, max: 30, key: 'auth' }), authRoutes)
 app.use('/api', financeRoutes)
 app.use('/api', engagementRoutes)
 app.use('/api/ai', rateLimit({ windowMs: 60000, max: 12, key: 'ai' }), aiRoutes)
