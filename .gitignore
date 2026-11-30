@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Runtime data store (sql.js SQLite file created at boot)
+data/
+*.sqlite
+*.sqlite-journal
+
+# Local environment overrides
+.env
+.env.local
