@@ -138,6 +138,15 @@ process.on('SIGINT', () => {
 })
 
 export function healthCheck() {
-  const row = get('SELECT 1 AS ok')
-  return row?.ok === 1
+  try {
+    const row = get('SELECT 1 AS ok')
+    return {
+      ok: row?.ok === 1,
+      driver: 'sql.js',
+      store: 'sqlite',
+      migrations: (get('SELECT COUNT(*) AS n FROM schema_migrations')?.n ?? 0),
+    }
+  } catch (error) {
+    return { ok: false, driver: 'sql.js', store: 'sqlite', error: error.message }
+  }
 }
