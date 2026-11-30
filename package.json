@@ -10,8 +10,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^2.15.4",
+    "sql.js": "^1.17.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
