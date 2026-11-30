@@ -41,10 +41,10 @@ function AuthRoute() {
   return <AuthPage />
 }
 
-export default function App() {
+function AppShell() {
   const { toasts } = useApp()
   return (
-    <>
+    <TutorialProvider>
       <Routes>
         <Route path="/login" element={<AuthRoute />} />
         <Route element={<ProtectedLayout />}>
@@ -65,6 +65,14 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ToastStack toasts={toasts} />
-    </>
+    </TutorialProvider>
+  )
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <AppShell />
+    </AppProvider>
   )
 }
