@@ -1,122 +1,70 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { AppProvider, useApp } from './context/AppContext'
+import { TutorialProvider } from './context/TutorialContext'
+import Layout from './components/Layout'
+import { ToastStack } from './components/UI'
+import AuthPage from './pages/AuthPage'
+import Dashboard from './pages/Dashboard'
+import Transactions from './pages/Transactions'
+import Accounts from './pages/Accounts'
+import Income from './pages/Income'
+import Analytics from './pages/Analytics'
+import Budgets from './pages/Budgets'
+import Savings from './pages/Savings'
+import AiChat from './pages/AiChat'
+import Coins from './pages/Coins'
+import Ads from './pages/Ads'
+import Help from './pages/Help'
+import Notifications from './pages/Notifications'
+import Settings from './pages/Settings'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Booting() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <div className="boot">
+      <span className="spinner" />
+      <p className="muted small">Starting FixIt…</p>
+    </div>
   )
 }
 
-export default App
+function ProtectedLayout() {
+  const { user, booting } = useApp()
+  if (booting) return <Booting />
+  if (!user) return <Navigate to="/login" replace />
+  return <Layout />
+}
+
+function AuthRoute() {
+  const { user, booting } = useApp()
+  if (booting) return <Booting />
+  if (user) return <Navigate to="/" replace />
+  return <AuthPage />
+}
+
+export default function App() {
+  const { toasts } = useApp()
+  return (
+    <>
+      <Routes>
+        <Route path="/login" element={<AuthRoute />} />
+        <Route element={<ProtectedLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="/transactions" element={<Transactions />} />
+          <Route path="/accounts" element={<Accounts />} />
+          <Route path="/income" element={<Income />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/budgets" element={<Budgets />} />
+          <Route path="/savings" element={<Savings />} />
+          <Route path="/ai" element={<AiChat />} />
+          <Route path="/coins" element={<Coins />} />
+          <Route path="/ads" element={<Ads />} />
+          <Route path="/help" element={<Help />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/settings" element={<Settings />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <ToastStack toasts={toasts} />
+    </>
+  )
+}
