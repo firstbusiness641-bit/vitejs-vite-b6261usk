@@ -165,7 +165,7 @@ export default function Dashboard() {
               ›
             </button>
           </div>
-          <Link className="btn btn-primary" to="/transactions" data-tour="dashboard-add">
+          <Link className="btn btn-primary" to="/transactions">
             <Icon name="plus" size={16} /> Add transaction
           </Link>
         </div>
@@ -209,7 +209,7 @@ export default function Dashboard() {
         </div>
       ) : null}
 
-      <div className="stat-grid" data-tour="dashboard-totals">
+      <div className="stat-grid" data-tour="dashboard-stats">
         <Stat
           label={`Total balance (${displayCurrency})`}
           value={money(balance.total, displayCurrency)}
