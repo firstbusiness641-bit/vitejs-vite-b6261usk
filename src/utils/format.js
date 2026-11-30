@@ -27,6 +27,24 @@ export const CURRENCY_SYMBOLS = {
   NZD: 'NZ$',
 }
 
+/** Transaction date (API uses occurredOn) with defensive fallbacks. */
+export const txDate = (tx) => tx?.occurredOn || tx?.date || (tx?.createdAt ? String(tx.createdAt).slice(0, 10) : '')
+
+/** Local ISO date string (YYYY-MM-DD) without timezone drift. */
+export function isoDay(date) {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+export function monthBounds(year, monthIndex) {
+  return {
+    start: isoDay(new Date(year, monthIndex, 1)),
+    end: isoDay(new Date(year, monthIndex + 1, 0)),
+  }
+}
+
 export const CURRENCY_CODES = Object.keys(CURRENCY_SYMBOLS)
 
 export const ACCOUNT_TYPE_LABELS = {
