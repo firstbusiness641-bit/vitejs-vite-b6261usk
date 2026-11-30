@@ -12,7 +12,7 @@ import {
   listProviders,
   tutorialProgress,
 } from '../state.js'
-import { TUTORIAL_COUNT } from '../tutorials.js'
+import { TUTORIAL_COUNT } from '../../shared/tutorials.js'
 import { PROVIDER_CATALOG } from '../providers.js'
 
 const router = express.Router()
