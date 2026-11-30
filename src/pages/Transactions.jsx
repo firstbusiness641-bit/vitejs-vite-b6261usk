@@ -10,14 +10,18 @@ const TYPE_OPTIONS = [
   { value: 'transfer', label: 'Transfer' },
 ]
 
-function blankForm(accounts) {
+function firstCategoryId(categories, type) {
+  return categories.find((category) => category.type === type)?.id || ''
+}
+
+function blankForm(accounts, categories) {
   return {
     type: 'expense',
     accountId: accounts[0]?.id || '',
     toAccountId: '',
     amount: '',
     toAmount: '',
-    categoryId: '',
+    categoryId: firstCategoryId(categories, 'expense'),
     date: isoDay(new Date()),
     description: '',
     notes: '',
@@ -77,7 +81,7 @@ export default function Transactions() {
   const openNew = () => {
     setEditing(null)
     setError('')
-    setForm(blankForm(accounts))
+    setForm(blankForm(accounts, categories))
   }
 
   const openEdit = (tx) => {
@@ -351,7 +355,7 @@ export default function Transactions() {
                     key={option.value}
                     type="button"
                     className={form.type === option.value ? 'active' : ''}
-                    onClick={() => setForm({ ...form, type: option.value, categoryId: '' })}
+                    onClick={() => setForm({ ...form, type: option.value, categoryId: firstCategoryId(categories, option.value) })}
                   >
                     {option.label}
                   </button>
